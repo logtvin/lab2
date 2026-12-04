@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:ansicolor/ansicolor.dart';
 import 'package:todo/todo.dart';
 
@@ -9,12 +10,12 @@ final AnsiPen yellowPen = AnsiPen()..yellow();
 
 void printMenu() {
   print('');
-  print(yellowPen('ToDo список'));
+  print(yellowPen('список команд'));
   print('add    - добавить задачу');
-  print('list   - показать все задачи');
-  print('done   - отметить выполненной');
+  print('list   - показать задачи');
+  print('done   - отметить задачу выполненной');
   print('delete - удалить задачу');
-  print('exit   - выйти');
+  print('exit   - уйти');
 }
 
 void addTodo(List<Todo> todos) {
@@ -114,12 +115,11 @@ void main() {
         deleteTodo(todos);
         break;
       case 'exit':
-        print(yellowPen('До свидания!'));
+        print(yellowPen('Удачи!'));
         return;
       default:
         printMenu();
-        print(redPen('Неизвестная команда.'));
+        print(redPen('Не знаю такой команды.'));
     }
   }
 }
-
